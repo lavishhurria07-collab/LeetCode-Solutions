@@ -9,18 +9,16 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-class Solution { 
-public: 
-    void min_val ( TreeNode* &root , int &value , TreeNode* &node ) { 
+class Solution {
+public:
+    void main_function  (TreeNode* root , TreeNode* &min_node ) { 
         if ( root == NULL ) { 
             return ; 
         }
-        min_val(root->left,value,node) ; 
-        if ( value > root->val ) { 
-            node = root ; 
-            value = root->val ; 
-        } 
-        min_val(root->right,value,node) ; 
+        if ( min_node->val > root->val ) { 
+            min_node = root ; 
+        }
+        main_function(root->left,min_node) ; 
     }
     void Helper_Function ( TreeNode* &root , int key ) { 
         if ( root == NULL ) { 
@@ -28,33 +26,36 @@ public:
         }
         if ( root->val > key ) { 
             Helper_Function(root->left,key) ; 
-        } 
-        if ( root->val < key ) { 
+        }
+        else if ( root->val < key ) { 
             Helper_Function(root->right,key) ; 
-        } 
-        if ( root->val == key ) { 
+        }
+        else if ( root->val == key ) { 
             if ( root->left == NULL && root->right == NULL ) { 
                 root = NULL ; 
                 return ; 
             }
-            if ( root->left == NULL && root->right != NULL ) { 
-                root = root->right ;  
+            else if ( root->left == NULL && root->right != NULL ) { 
+                root = root->right ; 
                 return ; 
             }
-            if ( root->left != NULL && root->right == NULL ) { 
+            else if ( root->left != NULL && root->right == NULL ) { 
                 root = root->left ; 
                 return ; 
-            } 
-            if ( root->left != NULL && root->right != NULL ) { 
-                TreeNode* node = root->right ; 
-                int value = root->right->val ; 
-                min_val(root->right,value,node) ; 
-                root->val = node->val ; 
+            }
+            else if ( root->left != NULL && root->right != NULL ) { 
+                TreeNode* curr = root->right ; 
+                main_function(root->right,curr) ; 
+                root->val = curr->val ; 
+                int value = curr->val ; 
                 Helper_Function(root->right,value) ; 
             }
         }
     }
     TreeNode* deleteNode(TreeNode* root, int key) {
+        if ( root == NULL ) { 
+            return NULL ; 
+        }
         Helper_Function(root,key) ; 
         return root ; 
     }
