@@ -1,35 +1,34 @@
 class Solution {
 public:
     int calPoints(vector<string>& operations) {
-        vector<int> stack ; 
+        vector <int> score ; 
         int top = -1 ; 
-        int sum = 0 ; 
         for ( int i = 0 ; i < operations.size() ; i++ ) { 
-            if ( operations[i] != "+" && operations[i] != "C" && operations[i] != "D" ) { 
+            if ( operations[i] == "+" ) { 
+                int sum = score[top] + score[top-1] ; 
+                score.push_back(sum) ; 
                 top++ ; 
-                stack.push_back(stoi(operations[i])) ; 
-            }
-            else if ( operations[i] == "+" ) { 
-                int a = stack[top] ; 
-                int b = stack[top-1] ; 
-                int c = a + b ; 
-                top++ ; 
-                stack.push_back(c) ; 
             }
             else if ( operations[i] == "D" ) { 
-                int a = stack[top] * 2 ; 
+                int value = score.back() ; 
+                value = 2 * value ; 
+                score.push_back(value) ; 
                 top++ ; 
-                stack.push_back(a) ; 
             }
             else if ( operations[i] == "C" ) { 
-                stack.pop_back() ; 
+                score.pop_back() ; 
                 top-- ; 
             }
+            else { 
+                int value = stoi(operations[i]) ; 
+                score.push_back(value) ; 
+                top++ ; 
+            }
         }
-        while ( top != -1 ) { 
-            sum = sum + stack[top] ; 
-            top-- ; 
+        int answer = 0 ; 
+        for ( int i = 0 ; i < score.size() ; i++ ) { 
+            answer = answer + score[i] ; 
         }
-        return sum ; 
+        return answer ; 
     }
 };
