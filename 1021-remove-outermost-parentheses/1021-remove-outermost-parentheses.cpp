@@ -1,26 +1,24 @@
 class Solution {
 public:
-    string removeOuterParentheses(string s) {
-        int depth = 0 ; 
-        int n = s.size() ; 
-        string ans ;  
-        for ( int i = 0 ; i < n ; i++ ) { 
-            if ( s[i] == '(' ) { 
-                if ( depth == 0 ) { 
-                    depth++ ; 
-                }
-                else { 
-                    ans = ans + '(' ; 
-                    depth++ ; 
-                }
+    string removeOuterParentheses(string s) { 
+        int count = 0 ; 
+        string answer = "" ; 
+        for ( int i = 0 ; i < s.size() ; i++ ) { 
+            if ( count == 0 && s[i] == '(' ) { 
+                count = count + 1 ;  
             }
-            else if ( s[i] ==')' ) { 
-                depth-- ; 
-                if ( depth > 0 ) { 
-                    ans = ans + ')' ; 
-                }
+            else if ( count != 0 && s[i] == '(' ) { 
+                answer = answer + s[i] ; 
+                count = count + 1 ; 
             }
-        }    
-        return ans ;    
+            if ( count == 1 && s[i] == ')' ) { 
+                count = count - 1 ; 
+            }
+            else if ( count != 1 && s[i] == ')' ) { 
+                answer = answer + s[i] ; 
+                count = count - 1 ; 
+            }
+        }
+        return answer ;
     }
 };
