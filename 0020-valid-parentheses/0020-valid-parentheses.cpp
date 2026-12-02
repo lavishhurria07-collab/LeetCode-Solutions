@@ -1,52 +1,43 @@
 class Solution {
 public:
-    bool isValid(string s) { 
-        vector <char> stack ; 
-        int top = -1 ; 
-        if ( s.size() == 1 ) { 
-            return false ; 
-        }
+    bool isValid(string s) {
+        vector <char> answer ; 
         for ( int i = 0 ; i < s.size() ; i++ ) { 
-            if ( ( s[i] == ')' || s[i] == ']' || s[i] == '}' ) && top == -1 )  { 
-                return false ; 
-            }
-            if ( s[i] == '(' || s[i] == '[' || s[i] == '{' ) { 
-                top++ ; 
-                stack.push_back(s[i]) ; 
-            }
-            else if ( s[i] == ')' ) { 
-                if ( stack[top] == '(' ) { 
-                    stack.pop_back() ; 
-                    top-- ; 
+            if ( answer.size() == 0 ) { 
+                if ( s[i] =='(' || s[i] == '[' || s[i] == '{' ) { 
+                    answer.push_back(s[i]) ; 
                 }
                 else { 
                     return false ; 
                 }
             }
-            else if ( s[i] == '}' ) { 
-                if ( stack[top] == '{' ) { 
-                    stack.pop_back() ; 
-                    top-- ; 
+            else { 
+                if ( s[i] =='(' || s[i] == '[' || s[i] == '{' ) { 
+                    answer.push_back(s[i]) ; 
                 }
-                else { 
+                else if ( s[i] == ')' && answer.back() == '(' ) { 
+                    answer.pop_back() ; 
+                }
+                else if ( s[i] == ')' && answer.back() != '(' ) { 
                     return false ; 
                 }
-            }
-            else if ( s[i] == ']' ) { 
-                if ( stack[top] == '[' ) { 
-                    stack.pop_back() ; 
-                    top-- ; 
+                else if ( s[i] == '}' && answer.back() == '{' ) { 
+                    answer.pop_back() ; 
                 }
-                else { 
+                else if ( s[i] == '}' && answer.back() != '{' ) { 
+                    return false ; 
+                }
+                else if ( s[i] == ']' && answer.back() == '[' ) { 
+                    answer.pop_back() ; 
+                }
+                else if ( s[i] == ']' && answer.back() != '[' ) { 
                     return false ; 
                 }
             }
         }
-        if ( top == -1 ) { 
+        if ( answer.size() == 0 ) { 
             return true ; 
         }
-        else { 
-            return false ; 
-        }
+        return false ; 
     }
 };
