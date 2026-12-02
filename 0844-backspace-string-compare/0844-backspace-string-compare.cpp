@@ -1,40 +1,36 @@
 class Solution {
 public:
     bool backspaceCompare(string s, string t) {
-        vector <char> str1 ; 
-        int top1 = - 1 ; 
+        vector <char> ans1 ; 
         for ( int i = 0 ; i < s.size() ; i++ ) { 
-            if ( s[i] != '#' ) { 
-                top1++ ; 
-                str1.push_back(s[i]) ; 
+            if ( ans1.size() == 0 && s[i] != '#' ) { 
+                ans1.push_back(s[i]) ; 
             }
-            else if ( top1 != -1 ) { 
-                str1.pop_back() ; 
-                top1-- ; 
+            else if ( ans1.size() != 0 && s[i] == '#' ) { 
+                ans1.pop_back() ; 
+            }
+            else if ( ans1.size() != 0 && s[i] != '#' ) { 
+                ans1.push_back(s[i]) ; 
             }
         }
-        vector <char> str2 ; 
-        int top2 = - 1 ; 
+        vector <char> ans2 ; 
         for ( int i = 0 ; i < t.size() ; i++ ) { 
-            if ( t[i] != '#' ) { 
-                top2++ ; 
-                str2.push_back(t[i]) ; 
+            if ( ans2.size() == 0 && t[i] != '#' ) { 
+                ans2.push_back(t[i]) ; 
             }
-            else if ( top2 != -1 ) { 
-                str2.pop_back() ; 
-                top2-- ; 
+            else if ( ans2.size() != 0 && t[i] == '#' ) { 
+                ans2.pop_back() ; 
             }
-        } 
-        int a = str1.size() ; 
-        int b = str2.size() ; 
-        if ( a != b ) { 
+            else if ( ans2.size() != 0 && t[i] != '#' ) { 
+                ans2.push_back(t[i]) ; 
+            }
+        }
+        if ( ans1.size() != ans2.size() ) { 
             return false ; 
         }
-        else { 
-            for ( int i = 0 ; i < a ; i++ ) { 
-                if ( str1[i] != str2[i] ) { 
-                    return false ; 
-                }
+        for ( int i = 0 ; i < ans1.size() ; i++ ) { 
+            if ( ans1[i] != ans2[i] ) { 
+                return false ; 
             }
         }
         return true ; 
