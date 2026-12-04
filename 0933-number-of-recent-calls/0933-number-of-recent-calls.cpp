@@ -1,18 +1,20 @@
 class RecentCounter { 
-private : 
-    queue <int> ans ; 
-public :
+private: 
+    queue <int> q ; 
+public:
     RecentCounter() {
+        
     }
     
     int ping(int t) {
-        ans.push(t) ; 
-        int starting_range = t - 3000 ; 
-        while ( ans.front() < starting_range ) { 
-            ans.pop() ; 
+        int start_range = t - 3000 ; 
+        int end_range = t ; 
+        q.push(t) ; 
+        while ( q.size() != 0 && q.front() < start_range || q.front() > end_range ) { 
+            q.pop() ; 
         }
-        return ans.size() ; 
-    } 
+        return q.size() ; 
+    }
 };
 
 /**
