@@ -1,22 +1,22 @@
 class Solution {
 public:
     string removeDuplicates(string s) {
-        string answer = "" ; 
-        vector <char> ans ; 
+        vector <char> answer ;   
         for ( int i = 0 ; i < s.size() ; i++ ) { 
-            if ( ans.size() == 0 ) { 
-                ans.push_back(s[i]) ; 
+            if ( answer.size() == 0 ) { 
+                answer.push_back(s[i]) ; 
             }
-            else if ( ans.back() == s[i] ) { 
-                ans.pop_back() ; 
+            else if ( answer.back() != s[i] ) { 
+                answer.push_back(s[i]) ;  
             }
-            else if ( ans.back() != s[i] ) { 
-                ans.push_back(s[i]) ; 
+            else if ( answer.back() == s[i] ) { 
+                answer.pop_back() ; 
             }
         }
-        for ( int i = 0 ; i < ans.size() ; i++ ) { 
-            answer = answer + ans[i] ; 
+        string ans = "" ; 
+        for ( int i = 0 ; i < answer.size() ; i++ ) { 
+            ans = ans + answer[i] ; 
         }
-        return answer ; 
+        return ans ; 
     }
 };
