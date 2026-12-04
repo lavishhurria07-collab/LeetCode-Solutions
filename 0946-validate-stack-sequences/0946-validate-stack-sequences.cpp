@@ -2,21 +2,20 @@ class Solution {
 public:
     bool validateStackSequences(vector<int>& pushed, vector<int>& popped) {
         vector <int> answer ; 
-        int pop = 0 ; 
+        int count = 0 ; 
+        int index = 0 ; 
         for ( int i = 0 ; i < pushed.size() ; i++ ) { 
             answer.push_back(pushed[i]) ; 
-            if ( answer.back() == popped[pop] ) { 
-                while ( answer.size() > 0 && pop < popped.size() && answer.back() == popped[pop] ) { 
+            if ( answer.back() == popped[index] ) { 
+                while ( answer.size() != 0 &&  answer.back() == popped[index] ) { 
                     answer.pop_back() ; 
-                    pop = pop + 1 ; 
+                    index = index + 1 ; 
                 }
             }
         }
-        if ( pop == popped.size() ) { 
+        if ( answer.size() == 0 ) { 
             return true ; 
-        }  
-        else { 
-            return false ; 
         }
+        return false ; 
     }
 };
