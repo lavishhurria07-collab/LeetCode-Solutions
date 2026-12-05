@@ -1,43 +1,43 @@
 class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
-        int ans[10000] ; 
-        int top = -1 ;  
-        int n = tokens.size() ; 
-        for ( int i = 0 ; i < n ; i++ ) { 
-            if ( tokens[i] != "+" && tokens[i] != "-" && tokens[i] != "/" && tokens[i] != "*" ) { 
-                top++ ; 
-                ans[top] = stoi(tokens[i]) ; 
-            }
-            else if ( tokens[i] == "+" ) { 
-                int a = ans[top] ; 
+        vector <int> answer ; 
+        int top = -1 ; 
+        for ( int i = 0 ; i < tokens.size() ; i++ ) { 
+            if ( tokens[i] == "+" ) { 
+                int value = answer[top] + answer[top-1] ; 
+                answer.pop_back() ; 
+                answer.pop_back() ; 
+                answer.push_back(value) ; 
                 top-- ; 
-                int b = ans[top] ; 
-                int c = a + b ; 
-                ans[top] = c ;  
             }
             else if ( tokens[i] == "-" ) { 
-                int a = ans[top] ; 
+                int value = answer[top-1] - answer[top] ; 
+                answer.pop_back() ; 
+                answer.pop_back() ; 
+                answer.push_back(value) ; 
                 top-- ; 
-                int b = ans[top] ; 
-                int c = b - a ; 
-                ans[top] = c ;  
             }
             else if ( tokens[i] == "*" ) { 
-                int a = ans[top] ; 
+                int value = answer[top] * answer[top-1] ; 
+                answer.pop_back() ; 
+                answer.pop_back() ; 
+                answer.push_back(value) ; 
                 top-- ; 
-                int b = ans[top] ; 
-                int c = a * b ; 
-                ans[top] = c ;  
             }
             else if ( tokens[i] == "/" ) { 
-                int a = ans[top] ; 
+                int value = answer[top-1] / answer[top];
+                answer.pop_back() ; 
+                answer.pop_back() ; 
+                answer.push_back(value) ; 
                 top-- ; 
-                int b = ans[top] ; 
-                int c = b / a ; 
-                ans[top] = c ;  
+            }
+            else { 
+                int a = stoi(tokens[i]) ; 
+                answer.push_back(a) ; 
+                top++ ; 
             }
         }
-        return ans[top] ; 
+        return answer.back() ; 
     }
 };
