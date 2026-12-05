@@ -1,29 +1,34 @@
 class Solution {
 public:
-    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) { 
-        int n = nums1.size() ; 
-        int m = nums2.size() ; 
-        vector <int> ans(n,-1) ; 
-        vector <int> stack ; 
-        unordered_map <int,int> answer ; 
-        int top = -1 ; 
-        for ( int i = 0 ; i < m ; i++ ) { 
-            while ( top != -1 && stack[top] < nums2[i] ) { 
-                answer[stack[top]] = nums2[i] ; 
-                stack.pop_back() ; 
-                top-- ; 
+    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {
+        unordered_map <int,int> map ; 
+        vector <int> ans ; 
+        for ( int i = 0 ; i < nums2.size() ; i++ ) { 
+            if ( ans.size() == 0 ) { 
+                ans.push_back(nums2[i]) ; 
             }
-            top++ ; 
-            stack.push_back(nums2[i]) ; 
-        }
-        for ( int i = 0 ; i < n ; i++ ) {  
-            if ( answer.find(nums1[i]) == answer.end() ) { 
-                ans[i] = -1 ; 
+            else if ( ans.back() < nums2[i] ) { 
+                while ( ans.size() != 0 && ans.back() < nums2[i] ) { 
+                    int v = ans.back() ; 
+                    map[v] = nums2[i] ; 
+                    ans.pop_back() ; 
+                }
+                ans.push_back(nums2[i]) ; 
             }
-            else { 
-                ans[i] = answer[nums1[i]] ; 
+            else if ( ans.back() > nums2[i] ) { 
+                ans.push_back(nums2[i]) ; 
             }
         }
-        return ans ; 
+        vector <int> answer ; 
+        for ( int i = 0 ; i < nums1.size() ; i++ ) { 
+            if ( map.find(nums1[i]) == map.end() ) { 
+                answer.push_back(-1) ; 
+            }
+            else if ( map.find(nums1[i]) != map.end() ) { 
+                int value = map[nums1[i]] ; 
+                answer.push_back(value) ; 
+            }
+        }
+        return answer ; 
     }
 };
