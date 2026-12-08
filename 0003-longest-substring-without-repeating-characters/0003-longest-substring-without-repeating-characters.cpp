@@ -1,23 +1,22 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map<char,int> mp ;
-        int n = s.size() ; 
+        vector <int> frequency(128,0) ; 
         int left = 0 ; 
-        int right= 0 ; 
-        int max_length = 0 ; 
-        while ( right < n ) {
-            mp[s[right]]++ ; 
-            while ( mp[s[right]]>1 ) {
-                mp[s[left]]-- ;
-                left++ ;
+        int right = 0 ; 
+        int max_len = 0 ; 
+        while ( right < s.size() ) { 
+            frequency[s[right]]++ ; 
+            if ( frequency[s[right]] > 1 ) { 
+                while ( frequency[s[right]] > 1 ) { 
+                    frequency[s[left]]-- ; 
+                    left++ ; 
+                }
             }
-            int length= right - left + 1  ; 
-            if ( max_length < length ) {
-                max_length = length ; 
-            }
+            int len = ( right - left + 1 ) ; 
+            max_len = max(max_len,len) ; 
             right++ ; 
-        } 
-        return max_length ; 
-    }
+        }
+        return max_len ; 
+    } 
 };
