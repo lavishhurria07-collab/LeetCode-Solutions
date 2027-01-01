@@ -4,20 +4,18 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        int left = 1 ; 
-        int right = n ; 
-        int answer = n ; 
-        while ( left <= right ) { 
-            int mid = left + ( right - left ) / 2 ; 
+        int start = 1 ; 
+        int end = n ; 
+        while ( start < end ) { 
+            int mid = start + ( end - start ) / 2 ; 
             bool a = isBadVersion(mid) ; 
-            if ( a == true ) { 
-                answer = min(answer,mid) ; 
-                right = mid - 1 ; 
-            } 
-            else { 
-                left = mid + 1 ; 
+            if ( a == false ) { 
+                start = mid + 1 ; 
             }
-        } 
-        return answer ; 
+            else if ( a == true ) { 
+                end = mid ; 
+            }
+        }
+        return end ; 
     }
 };
